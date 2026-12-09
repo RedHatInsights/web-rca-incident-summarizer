@@ -1,5 +1,5 @@
 # Build stage: install dependencies into a virtualenv (no root required)
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:617b920efed6bc406cb510550dcfb9fa6821fc0748c082b16380cf4a2d9dd991 AS build
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:c6d7f7aeae958db920ce44fa12de1569cff0a4c58e68875f6a0e4bdd473d7154 AS build
 WORKDIR /opt/app-root/src
 COPY --chown=65532:0 Pipfile Pipfile.lock ./
 RUN python3.12 -m venv .venv && \
@@ -7,7 +7,7 @@ RUN python3.12 -m venv .venv && \
     VIRTUAL_ENV=/opt/app-root/src/.venv .venv/bin/pipenv install --deploy
 
 # Runtime stage: distroless, non-root, no shell
-FROM registry.access.redhat.com/hi/python:3.12@sha256:14ce8115a8eb67f602070b85bee19e22856a760454e74afed17a23d41cc1ddc2
+FROM registry.access.redhat.com/hi/python:3.12@sha256:076d2dcf3780943c8e5fe7cb5afacf06b7cf67144ee1c43cf724913c0274af7e
 WORKDIR /opt/app-root/src
 ENV PATH=/opt/app-root/src/.venv/bin:$PATH
 COPY --from=build --chown=65532:0 /opt/app-root/src/.venv/ .venv/
