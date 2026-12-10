@@ -33,6 +33,8 @@ SSO_CLIENT_ID = os.environ.get("SSO_CLIENT_ID", "cloud-services")
 SSO_CLIENT_SECRET = os.environ.get("SSO_CLIENT_SECRET")
 SSO_OFFLINE_TOKEN = os.environ.get("SSO_OFFLINE_TOKEN")
 
+AI_DISCLAIMER = "*Always review AI generated content prior to use.*"
+
 
 class TokenManager:
     def __init__(self):
@@ -277,6 +279,12 @@ def _wait_with_spinner(console, handler):
             time.sleep(0.1)
 
 
+def _ensure_ai_disclaimer(md: str) -> str:
+    if "always review ai generated content prior to use" not in md.lower():
+        md = f"{md.rstrip()}\n\n---\n\n{AI_DISCLAIMER}\n"
+    return md
+
+
 def summarize_incident(prompt, incident, console=None):
     incident = _process_incident(incident)
     as_json = json.dumps(incident)
@@ -309,6 +317,8 @@ def summarize_incident(prompt, incident, console=None):
     except Exception as err:
         log.warning("mdformat failed: %s, markdown may contain syntax errors", err)
         md = handler.content
+
+    md = _ensure_ai_disclaimer(md)
 
     return md
 
