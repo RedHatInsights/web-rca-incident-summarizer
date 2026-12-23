@@ -9,6 +9,7 @@ the WebRCA incident tracking API with an LLM service for automated incident summ
 
 ```text
 summarizer.py       # Main application (CLI + worker modes)
+llm_client.py       # EnMaaS (Anthropic Messages API) client
 prompt.txt          # LLM prompt template for summarization
 deploy/
   template.yaml     # OpenShift deployment template
@@ -33,7 +34,7 @@ The application uses Click to provide two subcommands:
 
 ### LLM Integration
 
-- Uses `wordmill.llm.llm_client` for LLM API communication
+- Uses `llm_client.llm_client` (EnMaaS Anthropic Messages API) for LLM API communication
 - Configurable model, endpoint, and API key via environment variables
 - Summaries are formatted with `mdformat`
 

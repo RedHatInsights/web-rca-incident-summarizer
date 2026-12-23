@@ -13,9 +13,9 @@ import requests
 from keycloak import KeycloakOpenID
 from rich.console import Console
 from rich.logging import RichHandler
-from rich.spinner import Spinner
 from rich.traceback import install
-from wordmill.llm import llm_client
+
+from llm_client import llm_client
 
 log = logging.getLogger(__name__)
 
@@ -265,18 +265,6 @@ def get_all_incidents() -> dict:
     return _get_all_items(api_path, params=params)
 
 
-def _wait_with_spinner(console, handler):
-    time.sleep(0.1)  # allow HTTP POST log to print before spinner
-    text = "[magenta]Waiting on LLM response... (bytes received: {bytes_received})[/magenta]"
-
-    spinner = Spinner("aesthetic", text=text.format(bytes_received=0))
-    with console.status(spinner):
-        while not handler.done:
-            bytes_received = len(handler.content.encode("utf-8"))
-            spinner.update(text=text.format(bytes_received=bytes_received))
-            time.sleep(0.1)
-
-
 def summarize_incident(prompt, incident, console=None):
     incident = _process_incident(incident)
     as_json = json.dumps(incident)
@@ -288,27 +276,24 @@ def summarize_incident(prompt, incident, console=None):
     )
 
     start_time = time.perf_counter()
-    handler = llm_client.summarize(as_json, prompt=prompt)
-
     if console:
-        _wait_with_spinner(console, handler)
+        with console.status("[magenta]Waiting on LLM response...[/magenta]"):
+            content = llm_client.summarize(as_json, prompt=prompt)
     else:
-        while not handler.done:
-            time.sleep(0.1)
-        bytes_received = len(handler.content.encode("utf-8"))
-        log.info("Summary generated, %d bytes received", bytes_received)
+        content = llm_client.summarize(as_json, prompt=prompt)
 
     end_time = time.perf_counter()
     elapsed_time = end_time - start_time
+    log.info("Summary generated, %d bytes received", len(content.encode("utf-8")))
     log.info(
         f"Summary successfully generated (time elapsed: {elapsed_time:.4f} seconds)"
     )
 
     try:
-        md = mdformat.text(handler.content)
+        md = mdformat.text(content)
     except Exception as err:
         log.warning("mdformat failed: %s, markdown may contain syntax errors", err)
-        md = handler.content
+        md = content
 
     return md
 

@@ -9,7 +9,7 @@ rich = "*"
 mdformat = "*"
 click = "*"
 python-keycloak = "*"
-wordmill = "*"
+requests = "*"
 
 [dev-packages]
 pytest = "*"
@@ -17,7 +17,6 @@ ruff = "*"
 pre-commit = "*"
 flake8 = "*"
 ipython = "*"
-requests = "*"
 
 [requires]
 python_version = "3.12"
