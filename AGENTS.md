@@ -8,7 +8,7 @@ Deployed as a containerized service on OpenShift.
 
 ## Dependencies
 
-- **Runtime:** Python 3.12+, click, python-keycloak, wordmill, mdformat, rich, requests
+- **Runtime:** Python 3.12+, click, python-keycloak, mdformat, rich, requests
 - **Dev:** pytest, ruff, flake8, pre-commit, ipython
 - **Package management:** Pipenv
 - **CI:** None configured (Dockerfile and OpenShift template for deployment)
@@ -38,8 +38,9 @@ See [Setup][readme-setup] in the README for full environment configuration.
 ## Architecture
 
 Single-file application (`summarizer.py`) with Click CLI, WebRCA API integration, and LLM
-summarization via wordmill. Worker mode uses a thread pool for concurrent processing. See
-[ARCHITECTURE.md][architecture] for design decisions and component details.
+summarization via `llm_client.py` (EnMaaS, Anthropic Messages API). Worker mode uses a thread pool
+for concurrent processing. See [ARCHITECTURE.md][architecture] for design decisions and component
+details.
 
 ## Code Style
 
