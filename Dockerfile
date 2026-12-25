@@ -7,7 +7,7 @@ RUN python3.12 -m venv .venv && \
     VIRTUAL_ENV=/opt/app-root/src/.venv .venv/bin/pipenv install --deploy
 
 # Runtime stage: distroless, non-root, no shell
-FROM registry.access.redhat.com/hi/python:3.12@sha256:076d2dcf3780943c8e5fe7cb5afacf06b7cf67144ee1c43cf724913c0274af7e
+FROM registry.access.redhat.com/hi/python:3.15.3-1798085782@sha256:c971c82f41ee4dacf52f94ef7f3294b167358c83a393945d4294903b2d844ba2
 WORKDIR /opt/app-root/src
 ENV PATH=/opt/app-root/src/.venv/bin:$PATH
 COPY --from=build --chown=65532:0 /opt/app-root/src/.venv/ .venv/
