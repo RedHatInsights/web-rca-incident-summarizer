@@ -1,5 +1,5 @@
 # Build stage: install dependencies into a virtualenv (no root required)
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:c6d7f7aeae958db920ce44fa12de1569cff0a4c58e68875f6a0e4bdd473d7154 AS build
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:c63fea8785bd6345c2dbb764a978d9d5f8dd0f81b29d945e6fac01a990ba3dec AS build
 WORKDIR /opt/app-root/src
 COPY --chown=65532:0 Pipfile Pipfile.lock ./
 RUN python3.12 -m venv .venv && \
